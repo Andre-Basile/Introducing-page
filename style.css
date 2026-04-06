@@ -1,0 +1,265 @@
+
+.lobster-two-regular-italic {
+  font-family: "Lobster Two", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+
+*{
+    padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+}
+
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('bg.png');
+    background-size: 100vw 100vh;
+    color: #e7e7e7;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* GRADIENT AND LAYER-BLUR EFFECT */
+.image-gradient{
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.5;
+    z-index: -1;
+    padding: 20px;
+}
+
+/*
+.layer-blur{
+    position: absolute;
+    width: 0%;
+    height: 30rem;
+    backdrop-filter: blur(10px);
+    z-index: -1;
+    top: 20%;
+    right: 0;
+    box-shadow: 0 0 700px 15px white;
+    rotate: -30deg;
+    z-index: -1;
+}
+
+*/
+.container{
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0.5rem;    
+    z-index: 999;
+}
+
+header h1{
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 300;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-left: -5%;
+}
+
+nav a {
+    font-size: 1rem;
+    letter-spacing: .1rem;
+    transition: color 0.2s ease,border 0.2s ease;
+    text-decoration: none;
+    color: inherit;    
+    padding: 0.5rem 2rem;  
+    
+    /* Hover will add a border, so we set a transparent border to prevent layout shift */
+    border: 2px solid transparent;    
+    border-radius: 50px;
+}
+
+nav a:hover {
+    color: #a7a7a7;
+    text-decoration: underline;
+    border: 2px solid #a7a7a7;
+     animation: bgPulse 6s ease infinite, hoverPulse 2s ease-in-out infinite alternate;
+
+}
+
+.btn-signIn{
+    background-color: #a7a7a7;
+    color: black;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: bgPulse 6s ease infinite, hoverPulse 2s ease-in-out infinite alternate;
+
+}
+
+/* Animation du dégradé */
+@keyframes bgPulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animation de légère pulsation */
+@keyframes hoverPulse {
+  0% { transform: scale(1); box-shadow: 0 0 10px #8a2be2; }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px #00ffff; }
+  100% { transform: scale(1); box-shadow: 0 0 10px #ff00ff; }
+}
+
+.btn-signIn:hover{
+    background-color: #ffffff;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(90vh - 6rem);
+}
+
+
+.content{
+    max-width: 40rem;
+    z-index: 999;
+}
+
+.tag-box{
+    position: relative;
+    width: 18rem;
+    height: 2.5rem;
+    border-radius: 50px;
+    background: linear-gradient(to right, #656565,  #7f42a7, #6600c5, #5300a0, #757575, #656565);
+    background-size: 200%;
+    animation: 2.5s linear infinite gradientAnimation;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes gradientAnimation {
+    to{
+        background-position: 200%;
+    }
+}
+
+
+.tag-box .tag{
+    position: absolute;
+    inset: 3px 3px 3px 3px;
+    background-color: black;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.5s ease;
+    cursor: pointer;
+}
+
+.tag:hover{
+    color: #5300a0;
+}
+
+.content h1{
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: .1rem;
+    margin: 2rem 0;
+    line-height: 1.2;
+    text-shadow: 0 0 10px rgba(128, 128, 128, 0.418);
+}
+
+.description{
+    font-size: 1rem;
+    letter-spacing: .05rem;
+    max-width: 20rem;
+    color: grey;
+    background-color: black;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.buttons{
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.buttons .btn-get-started{
+    text-decoration: none;
+    border: 1px soid #2a2a2a;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border: 2px solid #2a2a2a;
+    background-color: black;
+     animation: bgPulse 6s ease infinite, hoverPulse 2s ease-in-out infinite alternate;
+
+}
+
+
+.buttons .btn-get-started:hover{
+    background-color: #1a1a1a;
+}
+
+
+.buttons .btn-learn-more{
+    text-decoration: none;
+    background-color: lightgray;
+    color: black;
+    padding: 0.6rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.buttons .btn-learn-more:hover{
+    background-color: grey;
+     animation: bgPulse 6s ease infinite, hoverPulse 2s ease-in-out infinite alternate;
+
+}
+
+.robot-3D{
+    position: absolute;
+    top: 12%;
+    right: -30%;
+}
+
+@media (max-width:1300px) {
+    header{        
+     padding: 1rem 3rem;   
+    }
+        header h1{
+            font-size: 3rem;
+        }
+
+        .robot-3D{
+            scale: 0.8;
+        }
+}
